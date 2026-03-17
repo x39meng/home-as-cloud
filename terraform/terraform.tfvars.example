@@ -1,0 +1,32 @@
+# =============================================================================
+# COPY this file to terraform.tfvars and fill in your real values
+#   cp terraform.tfvars.example terraform.tfvars
+#
+# WARNING: terraform.tfvars contains secrets — do NOT commit it to git.
+# =============================================================================
+
+# Your Cloudflare account ID
+# Found at: https://dash.cloudflare.com → pick your account → the URL contains it
+# Or: Overview page → Account ID (right sidebar)
+cloudflare_account_id = "YOUR_ACCOUNT_ID_HERE"
+
+# API Token (create at https://dash.cloudflare.com/profile/api-tokens)
+# Required permissions:
+#   - Account > Cloudflare Tunnel > Edit
+#   - Account > Access: Organizations, Identity Providers, and Groups > Edit
+#   - Account > Access: Apps and Policies > Edit
+#   - Account > Zero Trust > Edit
+cloudflare_api_token = "YOUR_API_TOKEN_HERE"
+
+# Email addresses allowed to enroll devices (your personal email)
+allowed_emails = ["your-email@example.com"]
+
+# Home network CIDR (default: 192.168.0.0/24)
+home_network_cidr = "192.168.0.0/24"
+
+# Tunnel name
+tunnel_name = "home-network-tunnel"
+
+# Tunnel Secret (32-byte base64 encoded string)
+# Generate one with: openssl rand -base64 32
+tunnel_secret = "YOUR_SAFE_BASE64_SECRET"

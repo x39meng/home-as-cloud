@@ -1,0 +1,28 @@
+# =============================================================================
+# cloudflared — Cloudflare Tunnel connector
+# =============================================================================
+# Usage (from WSL, requires Docker Desktop with WSL integration enabled):
+#   terraform output -raw tunnel_token > /tmp/tok && echo "TUNNEL_TOKEN=$(cat /tmp/tok)" > docker/.env
+#   docker compose -f docker/docker-compose.yml up -d
+#
+# For a Windows host (WSL2 + Docker Desktop), this is OPTION B.
+# See docs/windows-setup.md for OPTION A (native Windows service, recommended).
+# =============================================================================
+
+services:
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflared
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run --token ${TUNNEL_TOKEN}
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN}
+    # Docker Desktop on Windows: use extra_hosts to reach the Windows host LAN.
+    # "host-gateway" resolves to the Windows host IP, giving cloudflared access
+    # to 192.168.0.x via the host's routing table.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # NOTE: Do NOT use network_mode: host on Windows/Docker Desktop.
+    # It doesn't behave the same as on Linux and breaks LAN routing.
+    # On a bare Ubuntu Linux machine, swap the extra_hosts block for:
+    #   network_mode: host
